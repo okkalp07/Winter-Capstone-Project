@@ -1,0 +1,189 @@
+:root {
+  --ink: #122c3c;
+  --muted: #586e7e;
+  --edge: #dce4e9;
+  --blue: #265cdb;
+  --teal: #007966;
+  --loss: #b43d33;
+  --inside: clamp(16px, 1.65vw, 27px);
+}
+* { box-sizing:border-box }
+body { margin:0; background:#f2f5f7; color:var(--ink); font:14px "Segoe UI",Arial,sans-serif; font-variant-numeric:tabular-nums }
+main { width:min(94%,1440px); margin:auto; padding-bottom:15px }
+button,select { font:inherit; font-weight:600; color:inherit; background:white; border:1px solid var(--edge); border-radius:8px; cursor:pointer; padding:8px 14px }
+button:hover,select:hover { background:#edf3fc; color:#1449be }
+button:disabled { opacity:.42; cursor:default }
+button:focus-visible,select:focus-visible,input:focus-visible { outline:3px solid #86adff; outline-offset:2px }
+header,.row,.brand,.quiet,.name,.quotes article,.value,.legend,.timeline,.actions,.buttons,.check,.tabs,#play { display:flex; align-items:center }
+header,.row,.quotes article,.timeline,.actions { justify-content:space-between }
+header { height:clamp(64px,8.7vh,90px) }
+h1,h2,h3,p { margin:0 }
+h1 { font-size:23px; letter-spacing:-.85px; font-weight:700 }
+h2 { font-size:16px; font-weight:650; letter-spacing:-.3px }
+.brand span { font-size:15px; color:var(--muted); margin-left:18px; border-left:1px solid #cbd6df; padding-left:18px }
+.mark { position:relative; width:35px; height:30px; margin-right:11px }
+.mark:before,.mark:after { content:""; position:absolute; inset:0; background:var(--blue); clip-path:polygon(0 62%,32% 13%,63% 44%,100% 0,100% 27%,64% 71%,34% 40%,0 90%) }
+.mark:after { background:#00a384; transform:scaleY(-1); opacity:.86 }
+.quiet { background:transparent; border:0; gap:7px; font-size:13px; color:#425869; padding:7px 4px }
+.info { border:1.6px solid currentColor; border-radius:50%; width:17px; height:17px; line-height:14px }
+.panel { background:white; border:1px solid var(--edge); box-shadow:0 2px 4px #152c3b04; border-radius:15px }
+.quotes { display:grid; grid-template-columns:repeat(3,1fr); padding:clamp(13px,2vh,22px) 0 }
+.quotes article { padding:0 var(--inside); gap:10px; min-width:0 }
+.quotes article+article { border-left:1px solid var(--edge) }
+.name { gap:8px; font-weight:600; color:#3a5163; height:21px }
+small { font-size:11px; color:#5c7082; padding:1px 5px; background:#eff3f6; border-radius:4px }
+.value { gap:10px; margin-top:5px; white-space:nowrap }
+.value b { font-size:clamp(23px,2vw,30px); font-weight:650; letter-spacing:-1px; line-height:1.16 }
+.value span { font-size:13px; font-weight:600 }
+#difference { color:var(--muted); font-size:12px; font-weight:500 }
+.positive { color:var(--teal) }
+.negative { color:var(--loss) }
+.spark,.plot { position:relative; min-width:0; min-height:0 }
+.spark { width:30%; max-width:145px; height:44px }
+canvas { position:absolute; display:block; width:100%; height:100% }
+.workspace { margin:15px 0; display:grid; grid-template-columns:minmax(0,1.94fr) minmax(335px,1fr); gap:15px; height:clamp(440px,calc(100vh - 365px),745px) }
+.charts { position:relative; display:grid; grid-template-rows:auto auto 1.32fr auto 1fr auto; padding:16px var(--inside) 12px; min-height:0 }
+h2 span { color:var(--muted); font-size:12px; letter-spacing:0; font-weight:500; margin-left:3px }
+.tabs { background:#eff3f6; border-radius:8px; padding:3px; gap:2px }
+.tabs button { background:transparent; border:0; border-radius:6px; font-size:12px; color:var(--muted); padding:5px 11px }
+.tabs button[aria-pressed=true] { color:var(--ink); background:white; box-shadow:0 1px 3px #12375325 }
+.legend { gap:20px; font-size:13px; color:var(--muted); margin:4px 0 2px }
+.legend i { width:19px; display:inline-block; margin-right:7px; vertical-align:middle; border-top:3px solid var(--blue) }
+.legend .dashed { border-top:3px dashed #e28a22 }
+.score-title { border-top:1px solid #e5ebef; padding:11px 0 3px; margin-top:5px }
+.scoreHelp,#chartHint,.sub,.account-foot { color:var(--muted); font-size:12px }
+#chartHint { padding-top:6px }
+#tip { position:absolute; pointer-events:none; padding:9px 13px; color:white; background:#112d40f7; border-radius:8px; line-height:1.65; font-size:13px; box-shadow:0 4px 13px #112d4020 }
+.charts canvas { cursor:crosshair }
+aside { display:grid; grid-template-rows:auto 1fr; gap:15px; min-height:0 }
+.decision,.account { padding:clamp(15px,2.1vh,26px) var(--inside) }
+.decision { background:#102e40; color:white; border-color:#102e40 }
+.decision h2 { font-weight:500; font-size:15px; color:#d4e3e8 }
+#score { font-weight:650; background:#24485a; font-size:14px; border-radius:6px; padding:4px 10px }
+#status { font-size:clamp(23px,2vw,30px); font-weight:600; letter-spacing:-.8px; margin:10px 0 4px; color:#81e9d4; line-height:1.15 }
+#explanation { line-height:1.42; color:#e2edf3; min-height:4.26em; font-size:14px }
+.beta,.holding { font-size:13px; color:#b5cbd8; gap:4px }
+.beta { border-top:1px solid #345365; margin:9px 0 8px; padding-top:10px }
+.decision strong { color:white; text-align:right; font-weight:600 }
+.account { min-height:0; display:flex; flex-direction:column }
+.account .plot { flex:1; margin:7px 0 }
+#log { color:#2156bf; border:none; padding:2px; font-size:13px }
+.account .value { margin:9px 0 2px }
+.account .value b { font-size:clamp(26px,2.25vw,34px) }
+.controls { padding:15px var(--inside) }
+.timeline { gap:18px; font-size:14px; font-weight:600; white-space:nowrap; margin-bottom:12px }
+#date { min-width:99px }
+#day { font-size:13px; color:var(--muted); text-align:right; min-width:87px }
+#seek { flex:1; min-width:40px; height:6px; border-radius:8px; appearance:none; margin:0; cursor:pointer }
+#seek::-webkit-slider-thumb { appearance:none; width:16px; height:16px; background:var(--blue); border:2px solid white; border-radius:50%; box-shadow:0 0 0 1px var(--blue) }
+#seek::-moz-range-thumb { background:var(--blue); border:2px solid white; border-radius:50% }
+.actions { gap:17px }
+.buttons,.check { gap:8px }
+.buttons button { min-width:39px; height:39px; padding:0 }
+#play { justify-content:center; gap:9px; width:106px; border:none; background:var(--blue); color:white }
+#play:hover { background:#1744b2 }
+#play i,.prev,.next { display:inline-block; border:solid transparent; border-width:6px 0 6px 10px; border-left-color:currentColor; position:relative }
+#play.running i { height:12px; width:10px; border:solid currentColor; border-width:0 3px }
+.prev { transform:rotate(180deg) }
+.prev:after,.next:after { content:"";position:absolute; height:12px;width:2px;top:-6px;left:0;background:currentColor }
+#restart { font:23px Arial }
+.speed select { padding:8px 10px; font-size:13px; height:39px }
+.check { margin-left:auto; font-size:13px; cursor:pointer }
+.check input { cursor:pointer; accent-color:var(--blue); width:16px; height:16px; margin:0 }
+#jump { background:#eef4ff; color:#184dbf; border-color:#d2e0fa; height:39px }
+#jump span { font-size:16px; margin-left:5px }
+#jump:hover { background:#dfeaff }
+dialog { width:min(92vw,560px); max-height:83vh; border:none; border-radius:16px; padding:23px 26px; color:var(--ink); background:white }
+dialog::backdrop { background:#102a3d66 }
+dialog h2 { font-size:21px }
+dialog p { line-height:1.55; margin:9px 0; color:#405666 }
+dialog h3 { margin-top:16px; font-size:16px }
+.close { font-size:22px; padding:0 7px; border:none }
+table { width:100%; border-collapse:collapse; font-size:13px }
+td,th { padding:9px 3px; border-bottom:1px solid var(--edge); text-align:left }
+td button { color:var(--blue); border:none; padding:0 }
+@media(min-width:950px) and (max-height:800px) {
+  header { height:56px }
+  .workspace { height:clamp(404px,calc(100vh - 286px),524px); margin:10px 0; gap:10px }
+  .quotes { padding:11px 0 }
+  .decision,.account { padding:12px 17px }
+  #status { margin:6px 0 3px }
+  #explanation { font-size:13px }
+  .beta { margin:5px 0; padding-top:6px }
+  aside { gap:10px }
+  .controls { padding:12px 18px }
+  .charts { padding:10px 18px }
+}
+@media(max-width:1100px) {
+  main { width:96% }
+  .name { font-size:13px }
+  .value { gap:7px }
+  .spark { width:24% }
+}
+@media(max-width:949px) {
+  .workspace { grid-template-columns:1fr; height:auto; gap:10px; margin:10px 0 }
+  .charts { height:410px }
+  aside { grid-template-columns:1fr 1fr; grid-template-rows:auto; gap:10px }
+  .controls { padding:12px; box-shadow:0 -5px 18px #2344610c }
+  .actions { gap:8px }
+  .check { margin-left:0 }
+  .spark { display:none }
+  #difference { display:none }
+  .brand span { display:none }
+}
+@media(max-width:740px) {
+  main { width:calc(100% - 20px) }
+  header { height:55px }
+  h1 { font-size:19px }
+  .quiet { font-size:12px }
+  .quotes article { padding:0 10px }
+  .name { font-size:12px }
+  .quotes small,.quotes .value span { display:none }
+  .quotes .value b { font-size:19px }
+  .quotes { padding:9px 0 }
+  .charts { padding:10px; height:345px }
+  .tabs button { padding:5px 7px }
+  .legend,.scoreHelp,#chartHint { font-size:11px }
+  h2 { font-size:14px }
+  .decision,.account { padding:13px }
+  aside { grid-template-columns:1fr }
+  .account { height:195px }
+  #explanation { min-height:0 }
+  .timeline { gap:5px; font-size:12px; margin-bottom:8px }
+  #date,#day { min-width:80px; font-size:12px }
+  .actions { flex-wrap:wrap }
+  .buttons { gap:5px }
+  .buttons button { min-width:31px; height:34px }
+  #play { width:83px }
+  .speed select { height:34px; padding:4px; font-size:12px }
+  .check { font-size:12px; margin-left:3px }
+  #jump { height:32px; font-size:12px; padding:4px 8px }
+  .controls { padding:10px }
+  dialog { padding:14px }
+  td,th { font-size:11px }
+}
+
+@media(max-width:740px) {
+  .charts { height:310px }
+  .decision { padding:10px 12px }
+  .account { height:135px }
+  .account .value { margin:3px 0 1px }
+  .account .value b { font-size:22px }
+  .account .plot { margin:3px 0 }
+  .decision h2,#explanation { font-size:13px }
+  #status { font-size:21px; margin:4px 0 }
+  .beta { padding-top:5px; margin:4px 0 }
+  .controls { padding:8px 10px }
+  .workspace { gap:6px; margin:6px 0 }
+  aside { gap:6px }
+  .scoreHelp { font-size:10px }
+}
+@media(max-width:370px) {
+  .quotes article { padding:0 5px }
+  .name { font-size:11px }
+  .tabs button { font-size:11px; padding:4px }
+  .buttons { gap:3px }
+  #play {width:72px}
+  .speed select { font-size:11px; padding:2px }
+  #chartHint { font-size:10px }
+}

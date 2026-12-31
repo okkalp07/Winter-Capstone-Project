@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pairs trading · Historical replay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <i class="mark" aria-hidden="true"></i>
+      <h1>Pairs trading</h1><span>Historical replay</span>
+    </div>
+    <button id="guide" class="quiet"><span class="info">?</span> How it works</button>
+  </header>
+
+  <section class="quotes panel" aria-label="Adjusted closing prices and estimate">
+    <article>
+      <div><div class="name">Exxon Mobil <small>XOM</small></div>
+        <div class="value"><b id="xom"></b><span id="xomMove"></span></div>
+      </div>
+      <div class="spark"><canvas id="xomLine" aria-label="Recent Exxon Mobil prices"></canvas></div>
+    </article>
+    <article>
+      <div><div class="name">Chevron <small>CVX</small></div>
+        <div class="value"><b id="cvx"></b><span id="cvxMove"></span></div>
+      </div>
+      <div class="spark"><canvas id="cvxLine" aria-label="Recent Chevron prices"></canvas></div>
+    </article>
+    <article>
+      <div><div class="name">Expected XOM</div>
+        <div class="value"><b id="expected"></b><span id="difference"></span></div>
+      </div>
+      <div class="spark"><canvas id="expectedLine" aria-label="Recent Kalman estimates of the XOM price"></canvas></div>
+    </article>
+  </section>
+
+  <div class="workspace">
+    <section class="panel charts">
+      <div class="row">
+        <h2>XOM price <span>USD</span></h2>
+        <div class="tabs" aria-label="Chart period">
+          <button data-window="20">20 days</button>
+          <button data-window="60" aria-pressed="true">60 days</button>
+          <button data-window="0">All</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="solid"></i>Actual close</span>
+        <span><i class="dashed"></i>Kalman estimate</span>
+      </div>
+      <div class="plot"><canvas id="price" aria-label="Actual and expected Exxon Mobil closing prices in US dollars"></canvas></div>
+      <div class="row score-title">
+        <h2>Innovation score</h2>
+        <span class="scoreHelp">Entry thresholds at −2 and +2</span>
+      </div>
+      <div class="plot"><canvas id="scores" aria-label="Standardised innovation scores. Dots show new entry signals."></canvas></div>
+      <div id="chartHint"></div>
+      <div id="tip" hidden></div>
+    </section>
+
+    <aside>
+      <section class="decision panel">
+        <div class="row">
+          <h2>Today’s signal</h2>
+          <span id="score"></span>
+        </div>
+        <div id="status" role="status"></div>
+        <p id="explanation"></p>
+        <div class="row beta"><span>Updated slope (β)</span><strong id="beta"></strong></div>
+        <div class="row holding"><span>Current position</span><strong id="holding"></strong></div>
+      </section>
+      <section class="account panel">
+        <div class="row"><h2>Simulated portfolio</h2><button id="log">Trade log ↗</button></div>
+        <div class="value"><b id="balance"></b><span id="return"></span></div>
+        <div class="sub" id="profit"></div>
+        <div class="plot"><canvas id="equity" aria-label="Portfolio value since the first replay session"></canvas></div>
+        <div class="row account-foot"><span id="start"></span><span id="count"></span></div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="controls panel" aria-label="Replay controls">
+    <div class="timeline">
+      <time id="date"></time>
+      <input id="seek" type="range" min="0" value="0" aria-label="Trading day">
+      <span id="day"></span>
+    </div>
+    <div class="actions">
+      <div class="buttons">
+        <button id="restart" title="Restart" aria-label="Restart replay">↺</button>
+        <button id="back" title="Previous trading day" aria-label="Previous trading day"><i class="prev"></i></button>
+        <button id="play"><i></i><span>Play</span></button>
+        <button id="forward" title="Next trading day" aria-label="Next trading day"><i class="next"></i></button>
+      </div>
+      <label class="speed"><select id="rate" aria-label="Playback speed">
+        <option value="1">1 day / sec</option>
+        <option value="5" selected>5 days / sec</option>
+        <option value="15">15 days / sec</option>
+        <option value="30">30 days / sec</option>
+      </select></label>
+      <label class="check"><input id="pauseAt" type="checkbox" checked>Pause on signals</label>
+      <button id="jump">Next signal <span>→</span></button>
+    </div>
+  </section>
+  <noscript>Enable JavaScript to use this offline replay.</noscript>
+</main>
+
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="row"><h2 id="helpTitle">How to read the replay</h2><button class="close" aria-label="Close guide">×</button></div>
+  <p><b>Start with Next signal.</b> It pauses on the first decision. Use the right arrow to move one trading day and see the order take effect. The left arrow steps back. Uncheck <b>Pause on signals</b> for a continuous replay.</p>
+  <h3>Why two stocks?</h3>
+  <p>The strategy assumes an unusually large gap may shrink. The model uses Chevron’s close and yesterday’s fitted relationship to estimate Exxon Mobil’s close. Both prices are adjusted for corporate actions. The small percentages show each stock’s change since the previous close.</p>
+  <h3>How large is the gap?</h3>
+  <p>The filter subtracts the expected XOM log price from the observed log price. Dividing by the predicted standard deviation gives the innovation score. A score of +2 means XOM closed two standard deviations above its estimate.</p>
+  <p>Above +2 the strategy shorts XOM and buys CVX. Below −2 it buys XOM and shorts CVX. Buying gains when a stock rises. Shorting gains when it falls. The two positions can lose money if the gap widens. The updated slope β describes how the two log prices move together and sets the relative size of the CVX position.</p>
+  <p id="slopeHelp"></p>
+  <h3>When does the trade end?</h3>
+  <p>For a long XOM position the exit signal occurs at −0.2 or higher. For a short XOM position it occurs at +0.2 or lower. Orders execute at the next trading day’s close. The last session closes any remaining trade.</p>
+  <h3>What does the balance include?</h3>
+  <p>The replay starts with $10,000. The backtest books entry and exit fees with the following daily return, including any final liquidation fee in the last return. It omits borrowing, slippage and rebalancing costs.</p>
+  <p>Training used 252 earlier sessions. The charts include some of that history for context. All prices and decisions come from a saved historical run.</p>
+</dialog>
+<dialog id="trades" aria-labelledby="logTitle">
+  <div class="row"><h2 id="logTitle">Trade log</h2><button class="close" aria-label="Close trade log">×</button></div>
+  <p>Choose a signal date to revisit the decision. Entry and exit dates show when orders took effect.</p>
+  <div id="entries"></div>
+</dialog>
+<script src="sessions.js"></script>
+<script src="replay.js"></script>
+</body>
+</html>
