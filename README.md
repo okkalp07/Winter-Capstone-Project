@@ -30,12 +30,6 @@ python pairs_trading/pairs_trading.py
 python -m pairs_trading.export_replay
 ```
 
-To regenerate the two GIFs, run the following commands. Each script saves the animation alongside the script.
-
-```sh
-python imu_gps_fusion/animate_fusion.py
-python imu_gps_fusion/animate_q_comparison.py
-```
 
 ## Results and limits
 
