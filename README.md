@@ -53,3 +53,10 @@ The pairs strategy tracks the slope and intercept relating the two log prices. I
 In the pairs-trading test period, the backtest opened 27 trades and returned 4.92% after the included entry and exit fees. It covers one pair and does not include slippage, borrowing costs or hedge rebalancing costs. The trading result is historical and does not predict future performance.
 
 ![Pairs-trading slope, innovation scores and simulated return](pairs_trading/output/pairs_trading_result.png)
+
+## Authors
+- [Kalp Jethani](https://github.com/okkalp07)
+- [Alisha Vartak](https://github.com/AlishaVartak)
+
+Winter Capstone Project
+Indian Institute of Technology Gandhinagar
