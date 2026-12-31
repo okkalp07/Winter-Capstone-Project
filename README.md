@@ -5,7 +5,7 @@ This project applies a hand-coded Kalman filter to two examples: simulated IMUâ€
 ## Watch the simulations
 
 - [IMU and GPS tracking](imu_gps_fusion/imu_gps_simulation.gif) follows a simulated figure eight. The blue estimate continues through two GPS outages using accelerometer readings. The dashed path is the reference used to check accuracy.
-- [Effect of process noise](imu_gps_fusion/q_comparison_simulation.gif) compares three choices of Q using the same noisy GPS readings. This separate experiment estimates position, velocity and acceleration along both axes from GPS alone. The panels illustrate how the estimates change as Q changes.
+- [Effect of process noise](gps6var_figure8/q_comparison_6d.gif) compares three choices of Q using the same noisy GPS readings. This separate experiment estimates position, velocity and acceleration along both axes from GPS alone. The panels illustrate how the estimates change as Q changes.
 - For the [market replay](pairs_trading/replay/index.html), download and extract the repository, then open the HTML file in a browser. The included files work offline. Click **Next signal** to see the first decision, then advance one trading day to see the order take effect.
 
 ## Run
